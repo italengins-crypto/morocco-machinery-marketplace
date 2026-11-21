@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DevisRouteImport } from './routes/devis'
+import { Route as FormationRouteImport } from './routes/formation'
+import { Route as GroupesElectrogenesRouteImport } from './routes/groupes-electrogenes'
+import { Route as LocationRouteImport } from './routes/location'
+import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as VenteRouteImport } from './routes/vente'
+import { Route as EquipementIdRouteImport } from './routes/equipement.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevisRoute = DevisRouteImport.update({
+  id: '/devis',
+  path: '/devis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationRoute = FormationRouteImport.update({
+  id: '/formation',
+  path: '/formation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupesElectrogenesRoute = GroupesElectrogenesRouteImport.update({
+  id: '/groupes-electrogenes',
+  path: '/groupes-electrogenes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationRoute = LocationRouteImport.update({
+  id: '/location',
+  path: '/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaintenanceRoute = MaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenteRoute = VenteRouteImport.update({
+  id: '/vente',
+  path: '/vente',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EquipementIdRoute = EquipementIdRouteImport.update({
+  id: '/equipement/$id',
+  path: '/equipement/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/admin': typeof AdminRoute
+  '/contact': typeof ContactRoute
+  '/devis': typeof DevisRoute
+  '/formation': typeof FormationRoute
+  '/groupes-electrogenes': typeof GroupesElectrogenesRoute
+  '/location': typeof LocationRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/vente': typeof VenteRoute
+  '/equipement/$id': typeof EquipementIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/admin': typeof AdminRoute
+  '/contact': typeof ContactRoute
+  '/devis': typeof DevisRoute
+  '/formation': typeof FormationRoute
+  '/groupes-electrogenes': typeof GroupesElectrogenesRoute
+  '/location': typeof LocationRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/vente': typeof VenteRoute
+  '/equipement/$id': typeof EquipementIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/admin': typeof AdminRoute
+  '/contact': typeof ContactRoute
+  '/devis': typeof DevisRoute
+  '/formation': typeof FormationRoute
+  '/groupes-electrogenes': typeof GroupesElectrogenesRoute
+  '/location': typeof LocationRoute
+  '/maintenance': typeof MaintenanceRoute
+  '/vente': typeof VenteRoute
+  '/equipement/$id': typeof EquipementIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/admin'
+    | '/contact'
+    | '/devis'
+    | '/formation'
+    | '/groupes-electrogenes'
+    | '/location'
+    | '/maintenance'
+    | '/vente'
+    | '/equipement/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/admin'
+    | '/contact'
+    | '/devis'
+    | '/formation'
+    | '/groupes-electrogenes'
+    | '/location'
+    | '/maintenance'
+    | '/vente'
+    | '/equipement/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/admin'
+    | '/contact'
+    | '/devis'
+    | '/formation'
+    | '/groupes-electrogenes'
+    | '/location'
+    | '/maintenance'
+    | '/vente'
+    | '/equipement/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  AdminRoute: typeof AdminRoute
+  ContactRoute: typeof ContactRoute
+  DevisRoute: typeof DevisRoute
+  FormationRoute: typeof FormationRoute
+  GroupesElectrogenesRoute: typeof GroupesElectrogenesRoute
+  LocationRoute: typeof LocationRoute
+  MaintenanceRoute: typeof MaintenanceRoute
+  VenteRoute: typeof VenteRoute
+  EquipementIdRoute: typeof EquipementIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/devis': {
+      id: '/devis'
+      path: '/devis'
+      fullPath: '/devis'
+      preLoaderRoute: typeof DevisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formation': {
+      id: '/formation'
+      path: '/formation'
+      fullPath: '/formation'
+      preLoaderRoute: typeof FormationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/groupes-electrogenes': {
+      id: '/groupes-electrogenes'
+      path: '/groupes-electrogenes'
+      fullPath: '/groupes-electrogenes'
+      preLoaderRoute: typeof GroupesElectrogenesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location': {
+      id: '/location'
+      path: '/location'
+      fullPath: '/location'
+      preLoaderRoute: typeof LocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maintenance': {
+      id: '/maintenance'
+      path: '/maintenance'
+      fullPath: '/maintenance'
+      preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vente': {
+      id: '/vente'
+      path: '/vente'
+      fullPath: '/vente'
+      preLoaderRoute: typeof VenteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/equipement/$id': {
+      id: '/equipement/$id'
+      path: '/equipement/$id'
+      fullPath: '/equipement/$id'
+      preLoaderRoute: typeof EquipementIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  AdminRoute: AdminRoute,
+  ContactRoute: ContactRoute,
+  DevisRoute: DevisRoute,
+  FormationRoute: FormationRoute,
+  GroupesElectrogenesRoute: GroupesElectrogenesRoute,
+  LocationRoute: LocationRoute,
+  MaintenanceRoute: MaintenanceRoute,
+  VenteRoute: VenteRoute,
+  EquipementIdRoute: EquipementIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
