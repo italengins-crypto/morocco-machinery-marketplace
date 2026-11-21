@@ -1,0 +1,68 @@
+import { Link } from "@tanstack/react-router";
+import { Menu } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { NAV } from "@/lib/site";
+
+export function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2" aria-label="ITALENGINS accueil">
+      <span className="flex size-9 items-center justify-center rounded-sm bg-primary font-display text-xl font-bold text-primary-foreground">I</span>
+      <span className="font-display text-2xl font-bold tracking-wide text-ink-foreground">
+        ITAL<span className="text-primary">ENGINS</span>
+      </span>
+    </Link>
+  );
+}
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-40 border-b border-sidebar-border bg-ink/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Logo />
+        <nav className="hidden items-center gap-5 xl:flex">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
+              className="font-display text-sm uppercase tracking-wider text-ink-muted transition-colors hover:text-ink-foreground data-[status=active]:text-primary"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="hero" size="sm" className="h-10 px-4">
+            <Link to="/devis">Demander un devis</Link>
+          </Button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline-light" size="icon" className="xl:hidden" aria-label="Menu">
+                <Menu />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="border-sidebar-border bg-ink text-ink-foreground">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav className="mt-10 flex flex-col">
+                {NAV.map((n) => (
+                  <Link
+                    key={n.to}
+                    to={n.to}
+                    onClick={() => setOpen(false)}
+                    activeOptions={{ exact: n.to === "/" }}
+                    className="border-b border-sidebar-border py-4 font-display text-xl uppercase tracking-wide data-[status=active]:text-primary"
+                  >
+                    {n.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
