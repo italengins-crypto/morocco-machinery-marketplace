@@ -95,7 +95,7 @@
 @utility eyebrow {
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0;
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--primary);
@@ -115,5 +115,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.01em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+  body { overflow-wrap: break-word; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 }

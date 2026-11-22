@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { baseSchema, submitRequest, uploadRequestPhotos } from "@/lib/requests";
 import type { Database } from "@/integrations/supabase/types";
+import { validateRental, rentalDuration } from '@/lib/request-rules';
 
 export type ExtraField = {
   name: string;
@@ -65,7 +66,7 @@ export function RequestForm({
       if (f.required && !v) errs[f.name] = "Champ requis";
       if (v.length > 300) errs[f.name] = "Trop long";
     }
-    const custom = validate?.(details);
+    const custom = validate?.(details) ?? (type === 'location' ? validateRental(details) : null);
     if (custom) errs["_form"] = custom;
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -73,7 +74,8 @@ export function RequestForm({
     try {
       const photos = showPhotos && files.length ? await uploadRequestPhotos(files) : [];
       const clean: Record<string, string> = {};
-      for (const f of fields) if (details[f.name]) clean[f.label] = details[f.name]!.trim();
+      for (const f of fields) { const value = details[f.name]; if (value) clean[f.label] = value.trim(); }
+      if (type === 'location') clean['Durée souhaitée'] = rentalDuration(details['start'] ?? '', details['end'] ?? '');
       await submitRequest({ type, base, equipmentId: equipmentId ?? null, equipmentLabel: equipmentLabel ?? null, details: clean, photos });
       setDone(true);
       toast.success("Demande envoyée");
