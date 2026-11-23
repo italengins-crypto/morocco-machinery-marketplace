@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { Menu, UserRound } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV } from "@/lib/site";
+import { useAuth } from '@/lib/auth';
 
 export function Logo() {
   return (
@@ -18,6 +19,7 @@ export function Logo() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
   return (
     <header className="sticky top-0 z-40 border-b border-sidebar-border bg-ink/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -35,9 +37,10 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild variant="hero" size="sm" className="h-10 px-4">
-            <Link to="/devis">Demander un devis</Link>
+          <Button asChild variant="hero" size="sm" className="h-10 px-3 sm:px-4">
+            <Link to="/devis"><span className="sm:hidden">Devis</span><span className="hidden sm:inline">Demander un devis</span></Link>
           </Button>
+          <Button asChild variant="outline-light" size="icon" title={user ? 'Mon compte' : 'Connexion'}><Link to={user ? '/admin' : '/auth'} aria-label={user ? 'Mon compte' : 'Connexion'}><UserRound /></Link></Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="outline-light" size="icon" className="xl:hidden" aria-label="Menu">

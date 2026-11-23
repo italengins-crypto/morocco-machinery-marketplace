@@ -10,15 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AProposRouteImport } from './routes/a-propos'
-import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AccesRefuseRouteImport } from './routes/acces-refuse'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DevisRouteImport } from './routes/devis'
 import { Route as FormationRouteImport } from './routes/formation'
 import { Route as GroupesElectrogenesRouteImport } from './routes/groupes-electrogenes'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VenteRouteImport } from './routes/vente'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as EquipementIdRouteImport } from './routes/equipement.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,14 +30,23 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AccesRefuseRoute = AccesRefuseRouteImport.update({
+  id: '/acces-refuse',
+  path: '/acces-refuse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -66,10 +79,20 @@ const MaintenanceRoute = MaintenanceRouteImport.update({
   path: '/maintenance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VenteRoute = VenteRouteImport.update({
   id: '/vente',
   path: '/vente',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const EquipementIdRoute = EquipementIdRouteImport.update({
   id: '/equipement/$id',
@@ -80,41 +103,51 @@ const EquipementIdRoute = EquipementIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/admin': typeof AdminRoute
+  '/acces-refuse': typeof AccesRefuseRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/devis': typeof DevisRoute
   '/formation': typeof FormationRoute
   '/groupes-electrogenes': typeof GroupesElectrogenesRoute
   '/location': typeof LocationRoute
   '/maintenance': typeof MaintenanceRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/vente': typeof VenteRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/equipement/$id': typeof EquipementIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/admin': typeof AdminRoute
+  '/acces-refuse': typeof AccesRefuseRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/devis': typeof DevisRoute
   '/formation': typeof FormationRoute
   '/groupes-electrogenes': typeof GroupesElectrogenesRoute
   '/location': typeof LocationRoute
   '/maintenance': typeof MaintenanceRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/vente': typeof VenteRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/equipement/$id': typeof EquipementIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/a-propos': typeof AProposRoute
-  '/admin': typeof AdminRoute
+  '/acces-refuse': typeof AccesRefuseRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/devis': typeof DevisRoute
   '/formation': typeof FormationRoute
   '/groupes-electrogenes': typeof GroupesElectrogenesRoute
   '/location': typeof LocationRoute
   '/maintenance': typeof MaintenanceRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/vente': typeof VenteRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/equipement/$id': typeof EquipementIdRoute
 }
 export interface FileRouteTypes {
@@ -122,53 +155,66 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
-    | '/admin'
+    | '/acces-refuse'
+    | '/auth'
     | '/contact'
     | '/devis'
     | '/formation'
     | '/groupes-electrogenes'
     | '/location'
     | '/maintenance'
+    | '/reset-password'
     | '/vente'
+    | '/admin'
     | '/equipement/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
-    | '/admin'
+    | '/acces-refuse'
+    | '/auth'
     | '/contact'
     | '/devis'
     | '/formation'
     | '/groupes-electrogenes'
     | '/location'
     | '/maintenance'
+    | '/reset-password'
     | '/vente'
+    | '/admin'
     | '/equipement/$id'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/a-propos'
-    | '/admin'
+    | '/acces-refuse'
+    | '/auth'
     | '/contact'
     | '/devis'
     | '/formation'
     | '/groupes-electrogenes'
     | '/location'
     | '/maintenance'
+    | '/reset-password'
     | '/vente'
+    | '/_authenticated/admin'
     | '/equipement/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AProposRoute: typeof AProposRoute
-  AdminRoute: typeof AdminRoute
+  AccesRefuseRoute: typeof AccesRefuseRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   DevisRoute: typeof DevisRoute
   FormationRoute: typeof FormationRoute
   GroupesElectrogenesRoute: typeof GroupesElectrogenesRoute
   LocationRoute: typeof LocationRoute
   MaintenanceRoute: typeof MaintenanceRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   VenteRoute: typeof VenteRoute
   EquipementIdRoute: typeof EquipementIdRoute
 }
@@ -182,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/a-propos': {
       id: '/a-propos'
       path: '/a-propos'
@@ -189,11 +242,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/acces-refuse': {
+      id: '/acces-refuse'
+      path: '/acces-refuse'
+      fullPath: '/acces-refuse'
+      preLoaderRoute: typeof AccesRefuseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -238,12 +298,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaintenanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vente': {
       id: '/vente'
       path: '/vente'
       fullPath: '/vente'
       preLoaderRoute: typeof VenteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/equipement/$id': {
       id: '/equipement/$id'
@@ -255,16 +329,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AProposRoute: AProposRoute,
-  AdminRoute: AdminRoute,
+  AccesRefuseRoute: AccesRefuseRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   DevisRoute: DevisRoute,
   FormationRoute: FormationRoute,
   GroupesElectrogenesRoute: GroupesElectrogenesRoute,
   LocationRoute: LocationRoute,
   MaintenanceRoute: MaintenanceRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   VenteRoute: VenteRoute,
   EquipementIdRoute: EquipementIdRoute,
 }

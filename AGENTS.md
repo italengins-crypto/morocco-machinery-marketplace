@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep public pages outside `_authenticated` and administration under its client-only session gate; database RLS and authenticated role checks enforce access independently of the UI.
+- Never grant administrator access to the first visitor; assign administrators explicitly in protected user_roles rows.
+- Admin CRUD uses the generated browser client with RLS, including owner/admin reads of drafts; no privileged browser or server client is needed.
+- Public site copy and contact details edited by administrators are read from site_content; reusable public sections live in site components and administration tools in admin components.
+- Validate rental date ordering centrally and record the duration with each rental request so page and equipment requests follow the same rule.
